@@ -27,8 +27,10 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run automated tests
+        env:
+          PYTHONPATH: .
         run: |
-          pytest -v
+          python -m pytest -v
 
       - name: Check Python syntax
         run: |
